@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Presupuesto Anual - Elkin</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>💼 Presupuesto Anual 2025 — Elkin</h1>
+      <div class="header-actions">
+        <button id="themeToggle" aria-label="Cambiar tema">🌙</button>
+        <button id="openModal" class="primary">➕ Agregar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <!-- LEFT: Resumen + charts -->
+    <section class="panel card" id="panelResumen">
+      <div class="row space">
+        <div>
+          <h2>Resumen</h2>
+          <p class="muted">Ingreso base mensual</p>
+          <div class="big" id="ingresoTxt">4,427,500</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <small>Total Gastado (plan)</small>
+            <div id="k_gastado">$0</div>
+          </div>
+          <div class="kpi">
+            <small>Ahorro real (mensual)</small>
+            <div id="k_ahorro">$0</div>
+          </div>
+          <div class="kpi">
+            <small>% Ahorro objetivo</small>
+            <div id="k_objetivo">10%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <canvas id="chartDonut" height="220"></canvas>
+        </div>
+        <div class="chart-card small">
+          <canvas id="chartBar" height="120"></canvas>
+        </div>
+      </div>
+
+      <div id="savingsFeedback" class="feedback"></div>
+    </section>
+
+    <!-- RIGHT: Controls, categories, debts -->
+    <aside class="panel card" id="panelSide">
+      <h3>Configuración</h3>
+
+      <label class="label">Ingreso mensual (COP)</label>
+      <input id="incomeInput" type="number" inputmode="numeric" />
+
+      <label class="label">Ahorro objetivo (%)</label>
+      <input id="targetInput" type="number" min="0" max="100" />
+
+      <hr />
+
+      <h4>Categorías</h4>
+      <div id="categoriesList" class="list"></div>
+      <div class="row gap">
+        <input id="newCategory" type="text" placeholder="Nueva categoría (ej. Guardería)" />
+        <button id="addCategoryBtn">Añadir</button>
+      </div>
+
+      <hr />
+
+      <h4>Deudas</h4>
+      <div id="debtsList" class="list"></div>
+      <div class="row gap">
+        <button id="addDebtBtn">➕ Nueva deuda</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+    </aside>
+
+    <!-- BOTTOM: Plan mensual detallado -->
+    <section class="panel card full" id="panelMensual">
+      <div class="row middle">
+        <h2>Plan Mensual (detalle)</h2>
+        <div class="row gap">
+          <label class="label small">Selecciona mes</label>
+          <select id="monthSelector">
+            <option value="all">Ver todos</option>
+          </select>
+          <button id="viewBreakdown" class="secondary">Ver desglose</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="monthsTable" class="months-table">
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th>Ingreso</th>
+              <th>Total Gastos</th>
+              <th>Ahorro Real</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="monthDetails" class="card details" hidden>
+        <h3 id="detailTitle">Detalle</h3>
+        <div id="detailContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal principal: agregar movimiento -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel card">
+      <button id="closeModal" class="close">✕</button>
+      <h3>Agregar movimiento</h3>
+
+      <form id="formMovement" class="form">
+        <label class="label">Tipo</label>
+        <select id="movType" required>
+          <option value="gasto">Gasto</option>
+          <option value="ingreso">Ingreso</option>
+        </select>
+
+        <label class="label">Nombre / Descripción</label>
+        <input id="movName" type="text" required placeholder="Ej: EPM (cuota), Guardería" />
+
+        <label class="label">Monto (COP)</label>
+        <input id="movAmount" type="number" min="0" step="1" required />
+
+        <label class="label">Categoría</label>
+        <select id="movCategory" required></select>
+
+        <label class="label">Mes</label>
+        <select id="movMonth" required></select>
+
+        <label class="label">Marcar como deuda</label>
+        <div><input id="movIsDebt" type="checkbox" /> Sí (se mostrará en la sección Deudas)</div>
+
+        <div class="row gap" style="margin-top:12px">
+          <button type="submit" class="primary">Guardar</button>
+          <button type="button" id="cancelModal" class="secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>Diseño pro • Guardado local • Listo para GitHub Pages</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
